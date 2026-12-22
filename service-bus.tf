@@ -64,5 +64,4 @@ module "servicebus-subscription" {
   namespace_id = module.servicebus-namespace.id
   topic_name   = module.servicebus-topic.name
 
-  depends_on = [module.servicebus-topic]
 }
