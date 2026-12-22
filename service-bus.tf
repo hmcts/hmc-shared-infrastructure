@@ -88,5 +88,4 @@ module "servicebus-subscription-pvp" {
   topic_name                 = module.servicebus-topic.name
   managed_identity_object_id = data.azurerm_user_assigned_identity.pvp[0].principal_id
 
-  depends_on = [module.servicebus-topic]
 }
