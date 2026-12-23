@@ -18,7 +18,6 @@ module "servicebus-queue-request" {
   namespace_name      = module.servicebus-namespace.name
   resource_group_name = azurerm_resource_group.rg.name
 
-  depends_on = [module.servicebus-namespace]
 }
 
 module "servicebus-queue-response" {
@@ -27,7 +26,6 @@ module "servicebus-queue-response" {
   namespace_name      = module.servicebus-namespace.name
   resource_group_name = azurerm_resource_group.rg.name
 
-  depends_on = [module.servicebus-namespace]
 }
 
 output "sb_primary_send_and_listen_connection_string" {
@@ -58,7 +56,6 @@ module "servicebus-topic" {
   namespace_name      = module.servicebus-namespace.name
   resource_group_name = azurerm_resource_group.rg.name
 
-  depends_on = [module.servicebus-namespace]
 }
 
 module "servicebus-subscription" {
@@ -67,7 +64,6 @@ module "servicebus-subscription" {
   namespace_id = module.servicebus-namespace.id
   topic_name   = module.servicebus-topic.name
 
-  depends_on = [module.servicebus-topic]
 }
 
 // PVP Checker's (pvp-api) subscription to hearing messages. No filter: it checks every service's in-person hearings.
