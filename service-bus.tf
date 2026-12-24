@@ -65,3 +65,23 @@ module "servicebus-subscription" {
   topic_name   = module.servicebus-topic.name
 
 }
+
+// PVP Checker's (pvp-api) subscription to hearing messages. No filter: it checks every service's in-person hearings.
+// Its managed identity can only receive from this subscription, so no connection string is shared.
+data "azurerm_user_assigned_identity" "pvp" {
+  count = var.env == "aat" ? 1 : 0
+
+  name                = "pvp-${var.env}-mi"
+  resource_group_name = "managed-identities-${var.env}-rg"
+}
+
+module "servicebus-subscription-pvp" {
+  source = "git@github.com:hmcts/terraform-module-servicebus-subscription?ref=4.x"
+  count  = var.env == "aat" ? 1 : 0
+
+  name                       = "${var.product}-to-pvp-subscription-${var.env}"
+  namespace_id               = module.servicebus-namespace.id
+  topic_name                 = module.servicebus-topic.name
+  managed_identity_object_id = data.azurerm_user_assigned_identity.pvp[0].principal_id
+
+}
